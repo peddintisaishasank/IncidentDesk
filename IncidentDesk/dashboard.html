@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident desk</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1000px;padding:4vw;background:#0c1724;color:#e1eaf6;font:16px/1.55 system-ui}h1{letter-spacing:-1px;margin:0}small,b{color:#74dfce}section,details{background:#14253a;padding:18px;border:1px solid #2a415d;border-radius:14px;margin:14px 0}summary{cursor:pointer;font-weight:600}input,textarea,button{border:1px solid #405875;border-radius:8px;background:#0d192a;color:inherit;padding:11px;margin:5px 4px 5px 0;max-width:100%}textarea{width:100%}button{background:#74dfce;color:#09202a;font-weight:bold;cursor:pointer}button+button{background:#ccd8eb}pre{white-space:pre-wrap;overflow-wrap:anywhere}#msg{color:#ffcc8c}p{overflow-wrap:anywhere}
+select{background:#0d192a;color:inherit;border:1px solid #405875;padding:10px;border-radius:8px;width:100%}
+#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:14px 0}
+label{display:block;font-size:14px;margin:6px 0}button:disabled{opacity:.5}#sample{background:transparent;color:#74dfce;border-color:#74dfce}#models{margin:16px 0;padding:12px;background:#0d192a;border-radius:10px}
+</style>
+<small>OPERATIONS / TRIAGE</small><h1>Incident desk</h1>
+<input id="token" type="password" placeholder="Access token" aria-label="Access token"><button id="load">Open / refresh</button>
+<div id="msg" role="status"></div><div id="info"></div>
+<section id="form" hidden><b>New incident</b><br>Remove sensitive data before submitting. Review all suggested changes with an engineer.
+<textarea id="log" rows="5" maxlength="100000" placeholder="Paste a log or choose a text file"></textarea>
+<input type="file" id="file" accept=".txt,.log,.json"><div id="models"><b>Local predictions</b>
+<label><input id="ticket" type="checkbox"> Suggest an IT ticket category with Linear SVM</label>
+<label><input id="extra" type="checkbox"> Predict reassignment with Extra Trees</label>
+<div id="metadata" hidden><small>Use the benchmark's ServiceNow codes only. Hour and weekday refer to the first update.</small><div id="fields"></div></div>
+<button id="sample">Load sample ticket and fields</button><small> Predictions need human review.</small></div>
+<button id="send">Analyze incident</button></section>
+<div id="stats"></div><main id="list"></main>
+<script>
+const $=id=>document.getElementById(id);
+async function api(path='',body){
+ const r=await fetch(path==='/triage-options'?path:'/incidents'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+$('token').value.trim(),'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(!r.ok)throw Error(({401:'Check token',409:'Already reviewed. Refresh.',413:'File too large',422:'Check log or verified resolution'})[r.status]||'Request failed '+r.status);
+ return r.json()
+}
+function add(parent,tag,text){let e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+async function run(fn){
+ $('msg').textContent='Working…';
+ try{await fn();$('msg').textContent=''}catch(e){$('msg').textContent=e.message}
+}
+async function refresh(){
+ $('list').replaceChildren();$('form').hidden=true;
+ const d=await api();$('info').textContent=d.bank+' · '+d.role+' · Cloud '+(d.cloud?'enabled':'off');
+ if(d.role==='admin'&&!options){
+ const data=await api('/triage-options');options=data.options;sample=data.sample;
+ for(const [k,values] of Object.entries(options)){
+ const label=add($('fields'),'label',k==='u_symptom'?'Symptom':k.replaceAll('_',' '));
+ const select=add(label,'select','');select.id='sn_'+k;
+ select.add(new Option('Select…',''));
+ for(const v of values)select.add(new Option(k==='weekday'?['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][Number(v)]:v,v))
+ }}
+ $('form').hidden=d.role!=='admin';
+ $('stats').textContent=d.stats.map(([p,n,h])=>p+' · '+n+' unique / '+h+' events').join('     |     ')||'No incidents yet';
+ for(const x of d.items){
+ const box=add($('list'),'details','');box.dataset.id=x.id;add(box,'summary',[x.priority,x.category,x.decision,x.hits+' events',new Date(x.seen).toLocaleString()].join(' · '));
+ const r=x.report;add(box,'small',x.id+' · '+(r.provider||'Report unavailable or processing')+' · Recall '+(r.recall||'—')+' · Sync '+x.sync+' · Alert '+x.alert);
+ for(const [k,v] of Object.entries({Log:x.log,...r,Resolution:x.resolution})){
+ if(!v||v.length===0||['provider','recall'].includes(k))continue;
+ add(box,'b',k.toUpperCase());add(box,'pre',typeof v==='string'?v:JSON.stringify(v,null,2))}
+ if(r.provider&&d.role==='admin'&&['pending','reopened'].includes(x.decision)){
+ const t=add(box,'textarea','');t.placeholder='Enter verified cause and resolution before approval';
+ for(const a of [true,false])add(box,'button',a?'Approve & remember':'Reject').onclick=()=>run(async()=>{await api('/'+x.id+'/review',{approve:a,resolution:t.value});await refresh()})
+ }
+ }
+}
+$('load').onclick=()=>run(refresh);
+$('file').onchange=()=>run(async()=>{let f=$('file').files[0];if(f.size>100000)throw Error('Use a file up to 100 KB');$('log').value=await f.text()});
+let options,sample;
+$('extra').onchange=()=>{$('metadata').hidden=!$('extra').checked};
+$('sample').onclick=()=>{
+ if($('log').value.trim()&&!confirm('Replace current input with the sample?'))return;
+ $('log').value='Cannot access the shared network folder';
+ $('ticket').checked=$('extra').checked=true;$('metadata').hidden=false;
+ for(const [k,v] of Object.entries(sample))$('sn_'+k).value=v;
+};
+$('send').onclick=()=>run(async()=>{
+ const payload={log:$('log').value,ticket:$('ticket').checked};
+ if($('extra').checked){
+ payload.servicenow={};
+ for(const k of Object.keys(options)){
+ const v=$('sn_'+k).value;if(!v)throw Error('Select a value for '+k);
+ payload.servicenow[k]=v
+ }}
+ $('send').disabled=true;
+ try{
+ const {id}=await api('',payload);
+ $('log').value='';$('file').value='';$('extra').checked=$('ticket').checked=false;$('metadata').hidden=true;
+ for(const k of Object.keys(options))$('sn_'+k).value='';
+ await refresh();const box=Array.from($('list').children).find(x=>x.dataset.id===id);if(box)box.open=true
+ }finally{$('send').disabled=false}
+});
+</script></html>

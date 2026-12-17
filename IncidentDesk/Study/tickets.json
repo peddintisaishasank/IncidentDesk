@@ -1,0 +1,220 @@
+{
+  "sizes": [
+    757,
+    190,
+    947,
+    519
+  ],
+  "scores": {
+    "Majority": {
+      "validation": {
+        "accuracy": 0.3631578947368421,
+        "macro_f1": 0.0888030888030888,
+        "correct": 69
+      },
+      "test": {
+        "accuracy": 0.34104046242774566,
+        "macro_f1": 0.08477011494252873,
+        "correct": 177
+      }
+    },
+    "Logistic regression": {
+      "validation": {
+        "accuracy": 0.7421052631578947,
+        "macro_f1": 0.7132421580666147,
+        "correct": 141
+      },
+      "test": {
+        "accuracy": 0.7707129094412332,
+        "macro_f1": 0.7134243339739003,
+        "correct": 400
+      }
+    },
+    "Linear SVM": {
+      "validation": {
+        "accuracy": 0.7526315789473684,
+        "macro_f1": 0.7279044079044078,
+        "correct": 143
+      },
+      "test": {
+        "accuracy": 0.7957610789980732,
+        "macro_f1": 0.7528642605297658,
+        "correct": 413
+      }
+    },
+    "Complement NB": {
+      "validation": {
+        "accuracy": 0.7157894736842105,
+        "macro_f1": 0.6586235605353253,
+        "correct": 136
+      },
+      "test": {
+        "accuracy": 0.7341040462427746,
+        "macro_f1": 0.6710019197319178,
+        "correct": 381
+      }
+    },
+    "Decision tree": {
+      "validation": {
+        "accuracy": 0.631578947368421,
+        "macro_f1": 0.5871473600939866,
+        "correct": 120
+      },
+      "test": {
+        "accuracy": 0.6955684007707129,
+        "macro_f1": 0.5531562321393578,
+        "correct": 361
+      }
+    },
+    "Random forest": {
+      "validation": {
+        "accuracy": 0.7263157894736842,
+        "macro_f1": 0.6918362586936411,
+        "correct": 138
+      },
+      "test": {
+        "accuracy": 0.74373795761079,
+        "macro_f1": 0.6707407461053462,
+        "correct": 386
+      }
+    },
+    "Extra trees": {
+      "validation": {
+        "accuracy": 0.7368421052631579,
+        "macro_f1": 0.711408584335762,
+        "correct": 140
+      },
+      "test": {
+        "accuracy": 0.7880539499036608,
+        "macro_f1": 0.7340827368408068,
+        "correct": 409
+      }
+    }
+  },
+  "selected": "Linear SVM",
+  "classes": [
+    "Active Directory",
+    "Computer-Services",
+    "EOL",
+    "Fileservice",
+    "O365",
+    "Software",
+    "Support general"
+  ],
+  "report": {
+    "Active Directory": {
+      "precision": 0.6923076923076923,
+      "recall": 0.42857142857142855,
+      "f1-score": 0.5294117647058824,
+      "support": 42.0
+    },
+    "Computer-Services": {
+      "precision": 0.918918918918919,
+      "recall": 0.8292682926829268,
+      "f1-score": 0.8717948717948718,
+      "support": 41.0
+    },
+    "Fileservice": {
+      "precision": 0.9230769230769231,
+      "recall": 0.9473684210526315,
+      "f1-score": 0.935064935064935,
+      "support": 114.0
+    },
+    "O365": {
+      "precision": 0.803030303030303,
+      "recall": 0.6091954022988506,
+      "f1-score": 0.6928104575163399,
+      "support": 87.0
+    },
+    "Software": {
+      "precision": 0.825,
+      "recall": 0.5689655172413793,
+      "f1-score": 0.673469387755102,
+      "support": 58.0
+    },
+    "Support general": {
+      "precision": 0.7167381974248928,
+      "recall": 0.943502824858757,
+      "f1-score": 0.8146341463414634,
+      "support": 177.0
+    },
+    "accuracy": 0.7957610789980732,
+    "macro avg": {
+      "precision": 0.8131786724597884,
+      "recall": 0.7211453144509957,
+      "f1-score": 0.7528642605297658,
+      "support": 519.0
+    },
+    "weighted avg": {
+      "precision": 0.8026197789811376,
+      "recall": 0.7957610789980732,
+      "f1-score": 0.7863242093541347,
+      "support": 519.0
+    }
+  },
+  "confusion": [
+    [
+      18,
+      0,
+      0,
+      3,
+      2,
+      0,
+      19
+    ],
+    [
+      0,
+      34,
+      0,
+      0,
+      0,
+      1,
+      6
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      108,
+      1,
+      1,
+      4
+    ],
+    [
+      3,
+      1,
+      0,
+      4,
+      53,
+      2,
+      24
+    ],
+    [
+      4,
+      1,
+      0,
+      0,
+      7,
+      33,
+      13
+    ],
+    [
+      1,
+      1,
+      0,
+      2,
+      3,
+      3,
+      167
+    ]
+  ]
+}

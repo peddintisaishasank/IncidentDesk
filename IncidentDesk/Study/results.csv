@@ -1,0 +1,15 @@
+Task,Algorithm,Validation accuracy %,Test accuracy %,Test macro F1,Correct,Test size
+incidents,Majority,34.8,38.5,0.278,1854,4816
+incidents,Logistic regression,66.01,67.28,0.6679,3240,4816
+incidents,Linear SVM,65.95,66.78,0.6629,3216,4816
+incidents,Complement NB,65.88,67.01,0.6624,3227,4816
+incidents,Decision tree,62.7,64.33,0.6393,3098,4816
+incidents,Random forest,65.1,67.25,0.6699,3239,4816
+incidents,Extra trees,65.78,67.61,0.673,3256,4816
+tickets,Majority,36.32,34.1,0.0848,177,519
+tickets,Logistic regression,74.21,77.07,0.7134,400,519
+tickets,Linear SVM,75.26,79.58,0.7529,413,519
+tickets,Complement NB,71.58,73.41,0.671,381,519
+tickets,Decision tree,63.16,69.56,0.5532,361,519
+tickets,Random forest,72.63,74.37,0.6707,386,519
+tickets,Extra trees,73.68,78.81,0.7341,409,519

@@ -1,0 +1,136 @@
+{
+  "sizes": [
+    10944,
+    2960,
+    15771,
+    4816
+  ],
+  "scores": {
+    "Majority": {
+      "validation": {
+        "accuracy": 0.34797297297297297,
+        "macro_f1": 0.2581453634085213,
+        "correct": 1030
+      },
+      "test": {
+        "accuracy": 0.3849667774086379,
+        "macro_f1": 0.27796101949025487,
+        "correct": 1854
+      }
+    },
+    "Logistic regression": {
+      "validation": {
+        "accuracy": 0.6601351351351351,
+        "macro_f1": 0.6523121587060206,
+        "correct": 1954
+      },
+      "test": {
+        "accuracy": 0.6727574750830565,
+        "macro_f1": 0.6679075841697173,
+        "correct": 3240
+      }
+    },
+    "Linear SVM": {
+      "validation": {
+        "accuracy": 0.6594594594594595,
+        "macro_f1": 0.6515485097896874,
+        "correct": 1952
+      },
+      "test": {
+        "accuracy": 0.6677740863787376,
+        "macro_f1": 0.6628846184807269,
+        "correct": 3216
+      }
+    },
+    "Complement NB": {
+      "validation": {
+        "accuracy": 0.6587837837837838,
+        "macro_f1": 0.638570530489869,
+        "correct": 1950
+      },
+      "test": {
+        "accuracy": 0.6700581395348837,
+        "macro_f1": 0.6624075341388571,
+        "correct": 3227
+      }
+    },
+    "Decision tree": {
+      "validation": {
+        "accuracy": 0.6270270270270271,
+        "macro_f1": 0.6192138174821576,
+        "correct": 1856
+      },
+      "test": {
+        "accuracy": 0.6432724252491694,
+        "macro_f1": 0.639290569025304,
+        "correct": 3098
+      }
+    },
+    "Random forest": {
+      "validation": {
+        "accuracy": 0.6510135135135136,
+        "macro_f1": 0.6462636125540276,
+        "correct": 1927
+      },
+      "test": {
+        "accuracy": 0.6725498338870431,
+        "macro_f1": 0.6699307665011649,
+        "correct": 3239
+      }
+    },
+    "Extra trees": {
+      "validation": {
+        "accuracy": 0.6577702702702702,
+        "macro_f1": 0.6516292092470551,
+        "correct": 1947
+      },
+      "test": {
+        "accuracy": 0.6760797342192691,
+        "macro_f1": 0.6729650289671038,
+        "correct": 3256
+      }
+    }
+  },
+  "selected": "Logistic regression",
+  "classes": [
+    "reassigned",
+    "unchanged"
+  ],
+  "report": {
+    "reassigned": {
+      "precision": 0.5584033613445378,
+      "recall": 0.7168284789644013,
+      "f1-score": 0.6277751535191308,
+      "support": 1854.0
+    },
+    "unchanged": {
+      "precision": 0.7844827586206896,
+      "recall": 0.6451721809588116,
+      "f1-score": 0.7080400148203038,
+      "support": 2962.0
+    },
+    "accuracy": 0.6727574750830565,
+    "macro avg": {
+      "precision": 0.6714430599826138,
+      "recall": 0.6810003299616064,
+      "f1-score": 0.6679075841697173,
+      "support": 4816.0
+    },
+    "weighted avg": {
+      "precision": 0.6974497016128023,
+      "recall": 0.6727574750830565,
+      "f1-score": 0.6771407098260399,
+      "support": 4816.0
+    }
+  },
+  "confusion": [
+    [
+      1329,
+      525
+    ],
+    [
+      1051,
+      1911
+    ]
+  ]
+}

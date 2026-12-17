@@ -1,0 +1,91 @@
+{
+  "commit": "c3aedc5933266be0e37a3e44beb35ab97af3ed7c",
+  "reports": 192,
+  "company_groups": 90,
+  "model": {
+    "exact": 0.06770833333333333,
+    "micro": 0.5106382978723404,
+    "macro": 0.4415834649444342,
+    "per_label_accuracy": 0.7090773809523809
+  },
+  "majority": {
+    "exact": 0.052083333333333336,
+    "micro": 0.4348958333333333,
+    "macro": 0.19572651478379588,
+    "per_label_accuracy": 0.6770833333333334
+  },
+  "keyword": {
+    "exact": 0.10416666666666667,
+    "micro": 0.37168141592920356,
+    "macro": 0.3753883113704005,
+    "per_label_accuracy": 0.7358630952380952
+  },
+  "scores": {
+    "automation": {
+      "precision": 0.4819277108433735,
+      "recall": 0.43478260869565216,
+      "f1-score": 0.45714285714285713,
+      "support": 92.0
+    },
+    "cascading-failure": {
+      "precision": 0.45161290322580644,
+      "recall": 0.3783783783783784,
+      "f1-score": 0.4117647058823529,
+      "support": 37.0
+    },
+    "cloud": {
+      "precision": 0.5555555555555556,
+      "recall": 0.5445544554455446,
+      "f1-score": 0.55,
+      "support": 101.0
+    },
+    "config-change": {
+      "precision": 0.616822429906542,
+      "recall": 0.6226415094339622,
+      "f1-score": 0.6197183098591549,
+      "support": 106.0
+    },
+    "hardware": {
+      "precision": 0.6470588235294118,
+      "recall": 0.4583333333333333,
+      "f1-score": 0.5365853658536586,
+      "support": 24.0
+    },
+    "security": {
+      "precision": 0.4722222222222222,
+      "recall": 0.3541666666666667,
+      "f1-score": 0.40476190476190477,
+      "support": 48.0
+    },
+    "time": {
+      "precision": 0.5,
+      "recall": 0.0625,
+      "f1-score": 0.1111111111111111,
+      "support": 16.0
+    },
+    "micro avg": {
+      "precision": 0.544,
+      "recall": 0.4811320754716981,
+      "f1-score": 0.5106382978723404,
+      "support": 424.0
+    },
+    "macro avg": {
+      "precision": 0.5321713778975588,
+      "recall": 0.40790813599336245,
+      "f1-score": 0.4415834649444342,
+      "support": 424.0
+    },
+    "weighted avg": {
+      "precision": 0.5394749856828356,
+      "recall": 0.4811320754716981,
+      "f1-score": 0.5014551316195691,
+      "support": 424.0
+    },
+    "samples avg": {
+      "precision": 0.4861111111111111,
+      "recall": 0.44166666666666665,
+      "f1-score": 0.4155257936507937,
+      "support": 424.0
+    }
+  }
+}
